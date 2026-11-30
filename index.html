@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Christmas Post Office 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #f7eafa, #e7e5fa, #fff1f3);
+  color: #665078;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  font-size: 20px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.card {
+  background: rgba(255,255,255,0.88);
+  width: 100%;
+  max-width: 440px;
+  padding: 35px 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 12px 40px #bba4c744;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 29px;
+  color: #9273aa;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #a38bad;
+}
+
+.emoji {
+  font-size: 65px;
+  margin: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddc9e8;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 16px;
+  margin: 15px 0;
+  outline: none;
+}
+
+button {
+  border: none;
+  background: #a78ac1;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background: #8967a6;
+}
+
+#letter {
+  display: none;
+  line-height: 1.9;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.message {
+  background: #faf4fc;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+  white-space: pre-line;
+  text-align: left;
+  line-height: 1.9;
+}
+
+#error {
+  color: #c16d8c;
+  min-height: 22px;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #ad9ab7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div id="welcome">
+    <div class="emoji">🎄💌</div>
+    <h1>The Little Christmas Post Office</h1>
+    <p class="subtitle">A little surprise is waiting for you...</p>
+    <p>Someone has written you a special Christmas letter.</p>
+    <p>Do you have your secret code?</p>
+
+    <input id="code" placeholder="Enter your secret code"
+      autocomplete="off">
+
+    <button onclick="openLetter()">Open my letter ♡</button>
+
+    <p id="error"></p>
+  </div>
+
+  <div id="letter">
+    <div class="emoji">💌</div>
+    <p class="subtitle">A special letter for</p>
+    <h1 id="friendName"></h1>
+    <p>Merry Christmas! 🎅</p>
+
+    <div class="message" id="friendMessage"></div>
+
+    <p>With lots of love,</p>
+    <h2>From your secret Christmas postie ♡</h2>
+
+    <button onclick="goBack()">Back to the post office</button>
+  </div>
+
+  <footer>Made with love and a little Christmas magic ❄️</footer>
+</div>
+
+<script>
+
+// YOUR FRIENDS AND THEIR SECRET CODES
+// Change these examples to your own friends!
+
+const letters = {
+  "MERRY01": {
+    name: "Your lovely friend",
+    message: "Merry Christmas! 🎄\n\nI hope your day is filled with happiness, laughter and beautiful memories. Thank you for being part of my year. I'm so glad we became friends! ♡"
+  },
+
+  "CHAOS01": {
+    name: "My favourite ragebaiter",
+    message: "A master of ragebait, a professional tease,\nYou test my patience with impressive ease.\nBut underneath the chaos, you're always there to care.\nMerry Christmas to the troublemaker who's surprisingly rare! 🎄\n\nP.S. Stop annoying me. Or don't. 😭"
+  },
+
+  "STAR01": {
+    name: "My little star",
+    message: "Just a little reminder that you're appreciated!\n\nThank you for making my days brighter. I hope this Christmas brings you countless reasons to smile. Merry Christmas! ♡"
+  }
+};
+
+function openLetter() {
+  const code = document.getElementById("code").value.trim().toUpperCase();
+  const friend = letters[code];
+
+  if (friend) {
+    document.getElementById("friendName").textContent = friend.name;
+    document.getElementById("friendMessage").textContent = friend.message;
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+  } else {
+    document.getElementById("error").textContent =
+      "Oops! That code isn't recognised. Try again! 💗";
+  }
+}
+
+function goBack() {
+  document.getElementById("letter").style.display = "none";
+  document.getElementById("welcome").style.display = "block";
+  document.getElementById("code").value = "";
+  document.getElementById("error").textContent = "";
+}
+
+// Falling snowflakes
+for (let i = 0; i < 25; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+  document.body.appendChild(snow);
+}
+
+</script>
+</body>
+</html>
